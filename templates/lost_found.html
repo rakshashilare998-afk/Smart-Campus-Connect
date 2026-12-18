@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lost and Found</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .item {
+            background: white;
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .item h3 {
+            color: #243b80;
+        }
+
+        form {
+            background: white;
+            max-width: 500px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔍 Lost & Found</h1>
+    <p>Report lost items or help others find their belongings.</p>
+
+    <h2>Report an Item</h2>
+
+    <form method="POST" action="/lost_found">
+
+        <input type="text" name="item_name"
+               placeholder="Item Name" required>
+        <br><br>
+
+        <textarea name="description"
+                  placeholder="Describe the item" required></textarea>
+        <br><br>
+
+        <select name="status" required>
+            <option value="">Select Status</option>
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+        </select>
+        <br><br>
+
+        <input type="email" name="contact_email"
+               placeholder="Contact Email" required>
+        <br><br>
+
+        <button type="submit">Submit Report</button>
+
+    </form>
+
+    <h2>Reported Items</h2>
+
+    {% if items %}
+
+        {% for item in items %}
+
+        <div class="item">
+            <h3>{{ item[0] }}</h3>
+            <p>{{ item[1] }}</p>
+            <p><b>Status:</b> {{ item[2] }}</p>
+            <p><b>Contact:</b> {{ item[3] }}</p>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No items reported yet.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

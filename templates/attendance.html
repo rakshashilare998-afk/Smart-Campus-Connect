@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Attendance</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .attendance-card {
+            background: white;
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .present {
+            color: green;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📋 My Attendance</h1>
+
+    <div class="attendance-card">
+
+        {% if records %}
+
+        <table align="center" border="1" cellpadding="10">
+            <tr>
+                <th>Subject</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+            {% for record in records %}
+            <tr>
+                <td>{{ record[0] }}</td>
+                <td>{{ record[1] }}</td>
+
+                <td>
+                    {% if record[2] == "Present" %}
+                        <span class="present">Present</span>
+                    {% else %}
+                        <span class="absent">Absent</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No attendance records available.</p>
+
+        {% endif %}
+
+    </div>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Complaints</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <h1>Student Complaints</h1>
+    <p>Complaints submitted by students.</p>
+
+    {% if complaints %}
+
+    <table>
+        <tr>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Complaint</th>
+            <th>Status</th>
+            <th>Submitted At</th>
+        </tr>
+
+        {% for item in complaints %}
+        <tr>
+            <td>{{ item[0] }}</td>
+            <td>{{ item[1] }}</td>
+            <td>{{ item[2] }}</td>
+            <td>
+    <form method="POST" action="/update_complaint_status">
+        <input type="hidden" name="complaint_id" value="{{ item[5] }}">
+
+        <select name="status">
+            <option value="Pending" {% if item[3] == 'Pending' %}selected{% endif %}>Pending</option>
+            <option value="In Progress" {% if item[3] == 'In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Resolved" {% if item[3] == 'Resolved' %}selected{% endif %}>Resolved</option>
+        </select>
+
+        <button type="submit">Update</button>
+    </form>
+</td>
+            <td>{{ item[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+
+    <p>No complaints submitted yet.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="/admin_dashboard">Back to Admin Dashboard</a>
+
+</body>
+</html>

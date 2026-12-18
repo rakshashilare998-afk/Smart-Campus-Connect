@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Events</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <h1>🎉 College Events</h1>
+    {% if request.args.get('registered') == 'success' %}
+    <p style="color: green; font-weight: bold;">
+        Successfully registered for the event!
+    </p>
+{% endif %}
+    <p>Discover upcoming college activities.</p>
+
+    {% for event in events %}
+
+    <div class="event" style="background:white; padding:20px; margin:20px auto; max-width:650px; border-radius:12px;">
+
+        <h2>{{ event[0] }}</h2>
+
+        <p>{{ event[1] }}</p>
+        <p><b>Date:</b> {{ event[2] }}</p>
+        <p><b>Venue:</b> {{ event[3] }}</p>
+
+        <form method="POST" action="/register_event">
+            <input type="hidden" name="event_name" value="{{ event[0] }}">
+
+            <button type="submit">
+                Register for Event
+            </button>
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <p>No events available.</p>
+
+    {% endfor %}
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

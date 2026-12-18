@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Notifications</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <h1>🔔 Student Notifications</h1>
+    <p>Important announcements from your college.</p>
+
+    {% if notifications %}
+
+        {% for item in notifications %}
+
+        <div class="card">
+            <h2>{{ item[0] }}</h2>
+            <p>{{ item[1] }}</p>
+            <small>{{ item[2] }}</small>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No notifications available.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

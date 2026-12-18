@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Registered Events</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <h1>My Registered Events</h1>
+
+    {% if events %}
+
+        {% for event in events %}
+
+        <div class="event" style="background:white; padding:20px; margin:20px auto; max-width:650px; border-radius:12px;">
+
+            <h2>{{ event[0] }}</h2>
+
+            <p><b>Registration Date:</b> {{ event[1] }}</p>
+
+            <form method="POST" action="/unregister_event"
+                  onsubmit="return confirm('Are you sure you want to unregister?');">
+
+                <input type="hidden" name="event_name" value="{{ event[0] }}">
+
+                <button type="submit" style="background:#c0392b;">
+                    Unregister
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You haven't registered for any events yet.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

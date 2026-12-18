@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Study Materials</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <h1>Add Study Materials</h1>
+
+    <form method="POST" action="/admin/notes">
+
+        <input type="text" name="subject"
+               placeholder="Subject" required>
+        <br><br>
+
+        <input type="text" name="topic"
+               placeholder="Topic" required>
+        <br><br>
+
+        <textarea name="description"
+                  placeholder="Description" required></textarea>
+        <br><br>
+
+        <input type="text" name="uploaded_by"
+               placeholder="Uploaded By" required>
+        <br><br>
+
+        <button type="submit">Add Notes</button>
+
+    </form>
+
+    <p>{{ message }}</p>
+
+    <a href="/admin_login">Back to Admin Dashboard</a>
+
+</body>
+</html>

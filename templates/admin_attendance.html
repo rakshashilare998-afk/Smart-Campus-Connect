@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Attendance</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <h1>Manage Student Attendance</h1>
+
+    <form method="POST" action="/admin/attendance">
+
+        <input type="text" name="student_name"
+               placeholder="Student Name" required>
+        <br><br>
+
+        <input type="text" name="subject"
+               placeholder="Subject" required>
+        <br><br>
+
+        <input type="date" name="attendance_date" required>
+        <br><br>
+
+        <select name="status" required>
+            <option value="">Select Attendance</option>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Add Attendance</button>
+
+    </form>
+
+    <p>{{ message }}</p>
+
+    <h2>Attendance Records</h2>
+
+    {% if records %}
+        <table border="1" align="center" cellpadding="10">
+            <tr>
+                <th>Student</th>
+                <th>Subject</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+            {% for record in records %}
+            <tr>
+                <td>{{ record[0] }}</td>
+                <td>{{ record[1] }}</td>
+                <td>{{ record[2] }}</td>
+                <td>{{ record[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No attendance records available.</p>
+    {% endif %}
+
+    <br>
+    <a href="/admin_login">Back to Admin Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .profile-card {
+            background: white;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .profile-card p {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-card strong {
+            color: #243b80;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>👤 My Profile</h1>
+
+    <div class="profile-card">
+
+        <h2>Student Information</h2>
+
+        <p><strong>Name:</strong> {{ student[0] }}</p>
+
+        <p><strong>Email:</strong> {{ student[1] }}</p>
+
+        <p><strong>Course:</strong> {{ student[2] }}</p>
+
+        <p><strong>Semester:</strong> {{ student[3] }}</p>
+
+    </div>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

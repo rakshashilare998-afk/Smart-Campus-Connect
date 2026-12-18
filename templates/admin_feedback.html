@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Student Feedback</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <h1>Student Feedback</h1>
+    <p>Feedback submitted by students.</p>
+
+    {% if feedbacks %}
+
+    <table>
+        <tr>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Feedback</th>
+            <th>Submitted At</th>
+        </tr>
+
+        {% for item in feedbacks %}
+        <tr>
+            <td>{{ item[0] }}</td>
+            <td>{{ item[1] }}</td>
+            <td>{{ item[2] }}</td>
+            <td>{{ item[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+
+    <p>No feedback submitted yet.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="/admin_dashboard">Back to Admin Dashboard</a>
+
+</body>
+</html>

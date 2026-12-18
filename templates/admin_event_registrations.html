@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registrations</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <h1>Event Registrations</h1>
+    <p>View all students registered for college events.</p>
+
+    {% if registrations %}
+
+    <table>
+        <tr>
+            <th>Student Name</th>
+            <th>Event Name</th>
+            <th>Email</th>
+            <th>Registration Date</th>
+        </tr>
+
+        {% for registration in registrations %}
+        <tr>
+            <td>{{ registration[0] }}</td>
+            <td>{{ registration[1] }}</td>
+            <td>{{ registration[2] }}</td>
+            <td>{{ registration[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+
+    <p>No event registrations found.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="/admin_dashboard">Back to Admin Dashboard</a>
+
+</body>
+</html>

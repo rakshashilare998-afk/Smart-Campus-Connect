@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Complaints</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <h1>Student Complaint System</h1>
+    {% if request.args.get('submitted') == 'success' %}
+    <p style="color: green; font-weight: bold;">
+        Your complaint has been submitted successfully!
+    </p>
+{% endif %}
+    <p>Submit your complaints or concerns.</p>
+
+    <form method="POST" action="/complaint">
+
+        <textarea name="complaint"
+                  placeholder="Write your complaint here..."
+                  required></textarea>
+
+        <br>
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

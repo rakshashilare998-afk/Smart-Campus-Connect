@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        body {
+            background: #eef2ff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 40px;
+            color: #243b80;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: #243b80;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: #dce5ff;
+        }
+
+        .logout {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 12px 30px;
+            background: #243b80;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Smart Campus Connect</h1>
+    <h2>Admin Dashboard</h2>
+
+    <div class="container">
+
+        <a href="/admin/notices" class="card">
+            📢 Add College Notice
+        </a>
+
+        <a href="/admin/events" class="card">
+            🎉 Add College Event
+        </a>
+
+        <a href="/admin/notes" class="card">
+            📚 Add Study Materials
+        </a>
+
+        <a href="/admin/students" class="card">
+            👨‍🎓 View Students
+        </a>
+
+        <a href="/admin/lost_found" class="card">
+            🔍 View Lost & Found
+        </a>
+
+        <a href="/admin/attendance" class="card">
+            📋 Manage Attendance
+        </a>
+    <div class="card">
+    <h2>Event Registrations</h2>
+    <p>View students registered for college events.</p>
+    <a href="/admin/event_registrations">
+        View Registrations
+    </a>
+</div>
+    <div class="card">
+    <h2>Student Feedback</h2>
+    <p>View feedback submitted by students.</p>
+    <a href="/admin/feedback">View Feedback</a>
+</div>
+    <div class="card">
+    <h2>Student Complaints</h2>
+    <p>View complaints submitted by students.</p>
+    <a href="/admin/complaints">View Complaints</a>
+</div>
+    <div class="card">
+    <h2>🔔 Send Notifications</h2>
+    <p>Send important announcements to students.</p>
+    <a href="/admin/add_notification">Add Notification</a>
+</div>
+    <div class="card">
+    <h2>📢 Manage Notifications</h2>
+    <p>View and delete student notifications.</p>
+    <a href="/admin/notifications">Manage Notifications</a>
+</div>
+</div>
+    <a href="/admin_logout" class="logout">Logout</a>
+
+</body>
+</html>

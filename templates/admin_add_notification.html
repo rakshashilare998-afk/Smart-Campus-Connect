@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Notification</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <h1>🔔 Send Student Notification</h1>
+
+    {% if request.args.get('sent') == 'success' %}
+        <p style="color: green; font-weight: bold;">
+            Notification sent successfully!
+        </p>
+    {% endif %}
+
+    <form method="POST" action="/admin/add_notification">
+
+        <label>Notification Title</label>
+        <input type="text" name="title"
+               placeholder="Enter notification title" required>
+
+        <br><br>
+
+        <label>Notification Message</label>
+        <textarea name="message"
+                  placeholder="Write your notification here..."
+                  required></textarea>
+
+        <br>
+
+        <button type="submit">Send Notification</button>
+
+    </form>
+
+    <br>
+    <a href="/admin_dashboard">Back to Admin Dashboard</a>
+
+</body>
+</html>

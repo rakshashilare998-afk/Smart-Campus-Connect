@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Materials</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .note {
+            background: white;
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .note h2 {
+            color: #243b80;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📚 Study Materials</h1>
+    <p>Explore learning resources shared by your college.</p>
+
+    {% if notes %}
+
+        {% for note in notes %}
+
+        <div class="note">
+
+            <h2>{{ note[0] }}</h2>
+
+            <h3>{{ note[1] }}</h3>
+
+            <p>{{ note[2] }}</p>
+
+            <p><b>Uploaded By:</b> {{ note[3] }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No study materials available.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

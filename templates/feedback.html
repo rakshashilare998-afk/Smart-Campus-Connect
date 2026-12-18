@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Feedback</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <h1>Student Feedback</h1>
+    {% if request.args.get('submitted') == 'success' %}
+    <p style="color: green; font-weight: bold;">
+        Your feedback has been submitted successfully!
+    </p>
+{% endif %}
+    <p>Share your suggestions and feedback with us.</p>
+
+    <form method="POST" action="/feedback">
+
+        <textarea name="feedback"
+                  placeholder="Write your feedback here..."
+                  required></textarea>
+
+        <br>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

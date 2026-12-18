@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Notifications</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <h1>Manage Student Notifications</h1>
+
+    {% if notifications %}
+        {% for item in notifications %}
+
+        <div class="card">
+            <h2>{{ item[1] }}</h2>
+            <p>{{ item[2] }}</p>
+            <small>{{ item[3] }}</small>
+
+            <form method="POST" action="/admin/delete_notification">
+                <input type="hidden" name="notification_id"
+                       value="{{ item[0] }}">
+
+                <button type="submit"
+                        style="background:#c0392b;">
+                    Delete Notification
+                </button>
+            </form>
+        </div>
+
+        {% endfor %}
+    {% else %}
+        <p>No notifications available.</p>
+    {% endif %}
+
+    <br>
+    <a href="/admin_dashboard">Back to Admin Dashboard</a>
+
+</body>
+</html>

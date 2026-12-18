@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add College Event</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <h1>Add College Event</h1>
+
+    <p>{{ message }}</p>
+
+    <form action="/admin/events" method="POST">
+
+        <input type="text"
+        name="event_name"
+        placeholder="Event Name"
+        required>
+        <br><br>
+
+        <textarea name="description"
+        placeholder="Event Description"
+        required></textarea>
+        <br><br>
+
+        <input type="date"
+        name="event_date"
+        required>
+        <br><br>
+
+        <input type="text"
+        name="venue"
+        placeholder="Event Venue"
+        required>
+        <br><br>
+
+        <button type="submit">Add Event</button>
+
+    </form>
+
+    <button onclick="window.location.href='/admin_login'">
+        Back to Admin
+    </button>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        body {
+            background: #eef2ff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 40px;
+            color: #243b80;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: #243b80;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            background: #dce5ff;
+        }
+
+        .logout {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 12px 30px;
+            background: #243b80;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Smart Campus Connect</h1>
+    <h2>Welcome, {{ name }}!</h2>
+
+    <div class="container">
+
+        <a href="/notices" class="card">📢 College Notices</a>
+
+        <a href="/events" class="card">🎉 College Events</a>
+
+        <a href="/notes" class="card">📚 Study Materials</a>
+
+        <a href="/lost_found" class="card">🔍 Lost & Found</a>
+
+        <a href="/profile" class="card">👤 My Profile</a>
+
+        <a href="/attendance" class="card">📋 My Attendance</a>
+
+
+    <div class="card">
+    <h2>My Registered Events</h2>
+    <p>View events you have registered for.</p>
+    <a href="/my_events">View My Events</a>
+</div>
+    <div class="card">
+    <h2>Student Feedback</h2>
+    <p>Share your suggestions and opinions.</p>
+    <a href="/feedback">Give Feedback</a>
+</div>
+    <div class="card">
+    <h2>Student Complaints</h2>
+    <p>Submit your complaints and concerns.</p>
+    <a href="/complaint">Submit Complaint</a>
+</div>
+    <div class="card">
+    <h2>🔔 Student Notifications</h2>
+    <p>View important college updates.</p>
+    <a href="/notifications">View Notifications</a>
+</div>
+</div>
+    <a href="/logout" class="logout">Logout</a>
+
+</body>
+</html>

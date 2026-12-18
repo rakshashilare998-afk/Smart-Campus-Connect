@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add College Notice</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <h1>Add College Notice</h1>
+    <p>{{message}}</p>
+    <form action="/admin/notices" method="POST">
+
+        <input type="text"
+        name="title"
+        placeholder="Notice Title"
+        required>
+        <br><br>
+
+        <textarea name="description"
+        placeholder="Notice Description"
+        required></textarea>
+        <br><br>
+
+        <input type="date"
+        name="notice_date"
+        required>
+        <br><br>
+
+        <button type="submit">Add Notice</button>
+
+    </form>
+
+    <button onclick="window.location.href='/admin_login'">
+        Back to Admin Login
+    </button>
+
+</body>
+</html>

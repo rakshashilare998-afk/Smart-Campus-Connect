@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Notices</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .notice {
+            background: white;
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .notice h2 {
+            color: #243b80;
+            margin-top: 0;
+        }
+
+        .date {
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📢 College Notices</h1>
+    <p>Stay updated with the latest college announcements.</p>
+
+    {% if notices %}
+
+        {% for notice in notices %}
+
+        <div class="notice">
+
+            <h2>{{ notice[0] }}</h2>
+
+            <p>{{ notice[1] }}</p>
+
+            <p class="date">
+                Date: {{ notice[2] }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No notices available right now.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>
