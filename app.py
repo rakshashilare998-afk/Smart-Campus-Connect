@@ -15,11 +15,13 @@ app.config["SESSION_COOKIE_SECURE"] = False
 def get_db_connection():
     return mysql.connector.connect(
         host=os.getenv("DB_HOST"),
+        port=4000,
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME")
+        database=os.getenv("DB_NAME"),
+        ssl_ca="isrgrootx1 (4).pem",
+        ssl_verify_cert=True
     )
-
 # HOME PAGE
 @app.route("/")
 def home():
