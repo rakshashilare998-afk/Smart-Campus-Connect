@@ -4,9 +4,9 @@ from flask import Flask, render_template, request,session,redirect
 import mysql.connector
 from werkzeug.security import generate_password_hash, check_password_hash
 load_dotenv()
-
 app = Flask(__name__)
-app.secret_key=os.getenv("FLASK_SECRET_KEY")
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
+print("Secret key loaded:", bool(app.secret_key))
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = False
